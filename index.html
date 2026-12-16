@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion Commerce</title>
+<meta name="claude:search" content="Site officiel de l'application Gestion Commerce : logiciel de gestion commerciale pour boutiques, grossistes et PME, sur PC Windows et téléphone Android. On y découvre les fonctions (vente rapide, factures, stock, caisse, rapports), la sécurité, les nouveautés de chaque version et les liens de téléchargement. Page vitrine bleue et orange avec captures d'écran, comme le site d'un logiciel de facturation.">
+<meta name="description" content="Gestion Commerce : ventes, factures, stock et caisse pour les commerces et les PME. Sur PC et sur téléphone, avec ou sans internet, en français, anglais et arabe.">
+<link rel="icon" href="./favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Marque : bleu du logo (dominant), orange de la flèche (accent), blanc. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1626);--ink:light-dark(#0f1b2d,#e8eef7);--mut:light-dark(#4a5a70,#a6b4c8);--blue:#1d4f91;--deep:light-dark(#163d72,#11305a);--or:#f28a1e;--or2:light-dark(#c9650a,#ffab52);--soft:light-dark(#eef4fb,#13233a);--line:light-dark(#d9e3ef,#22344f);--card:light-dark(#ffffff,#101e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;line-height:1.25}
+p{margin:0}a{color:inherit}img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.b1{background:var(--or);color:#1a0f00}.b1:hover{background:#ff9d38}
+.b2{border-color:currentColor;color:inherit;background:transparent}
+.btn[aria-disabled=true]{opacity:.55;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:18px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.brand img{width:40px;height:40px}
+nav .links{display:flex;gap:22px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 16px}
+@media(max-width:900px){nav .links{display:none}}
+</style>
+<nav aria-label="Navigation principale"><div class="in">
+  <a class="brand" href="#haut"><img src="./logo.png" alt="">Gestion Commerce</a>
+  <div class="links"><a href="#fonctions">Fonctions</a><a href="#pour-qui">Pour qui</a><a href="#securite">Sécurité</a><a href="#nouveautes">Nouveautés</a><a href="#questions">Questions</a><a href="#contact">Contact</a></div>
+  <a class="btn b1" href="#telecharger">Télécharger</a>
+</div></nav>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding-bottom:0;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;right:-12vw;top:-18vw;width:58vw;height:58vw;border-radius:50%;background:radial-gradient(circle,#2b66b3 0,transparent 68%);pointer-events:none}
+.hero .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(36px,4.8vw,62px);max-width:16ch}
+.hero .lead{color:#d6e4f7;margin-top:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .ver{margin-top:16px;color:#bcd2ef;font-size:14px}
+.stage{position:relative;padding-right:clamp(60px,9vw,150px)}
+.screen{border-radius:14px 14px 0 0;border:10px solid #0f2747;border-bottom:0;background:#0f2747;box-shadow:0 30px 80px rgba(3,15,35,.45)}
+.screen img{border-radius:6px 6px 0 0}
+.phone{position:absolute;right:0;bottom:-2px;width:clamp(110px,19vw,250px);border:8px solid #0b1b33;border-radius:30px;background:#0b1b33;box-shadow:0 24px 60px rgba(3,15,35,.5);overflow:hidden}
+.phone img{border-radius:22px}
+@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);align-items:end}.hero .copy{padding-bottom:clamp(48px,6vw,96px)}}
+</style>
+<header class="band hero" id="haut">
+  <div class="in">
+    <div class="copy">
+      <h1>Votre commerce, en ordre, partout où vous êtes.</h1>
+      <p class="lead">Ventes, factures, stock et caisse dans une seule application, sur votre ordinateur et sur votre téléphone. Elle marche sans internet et parle français, anglais et arabe.</p>
+      <div class="cta"><a class="btn b1" href="#telecharger">Télécharger gratuitement</a><a class="btn b2" href="#fonctions">Voir les fonctions</a></div>
+      <p class="ver" id="hero-ver">Version 5.3 · Windows 10 et 11 · Android 7 et plus</p>
+    </div>
+    <div class="stage">
+      <div class="screen"><img src="./dashboard.webp" width="1600" height="960" alt="Tableau de bord de Gestion Commerce : chiffre d'affaires du mois, encaissements, créances clients, valeur du stock et graphique des ventes sur 12 mois"></div>
+      <div class="phone"><img src="./tel-dash.webp" width="600" height="1100" alt="Le même tableau de bord sur un téléphone Android"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.facts{background:var(--deep);color:#fff;padding-block:28px}
+.facts .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 32px}
+.facts b{display:block;font:700 clamp(22px,2.4vw,28px) Sora,sans-serif;color:#ffb260}
+.facts span{color:#c9d8ec;font-size:15px}
+</style>
+<section class="band facts" aria-label="L'essentiel">
+  <div class="in">
+    <div><b>PC + téléphone</b><span>Windows et Android, même application</span></div>
+    <div><b>Sans internet</b><span>Vos ventes continuent quand le réseau coupe</span></div>
+    <div><b>3 langues</b><span>Français, English, العربية (de droite à gauche)</span></div>
+    <div><b>Toute monnaie</b><span>Franc guinéen par défaut, à régler selon le pays</span></div>
+  </div>
+</section>
+
+<style>
+#fonctions .head{display:grid;gap:14px;margin-bottom:40px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.feat div{background:var(--card);padding:26px 24px}
+.feat svg{width:30px;height:30px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+:root[data-theme=dark] .feat svg{stroke:#7fb0f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat svg{stroke:#7fb0f0}}
+.feat p{color:var(--mut);margin-top:8px;font-size:15.5px}
+</style>
+<section class="band" id="fonctions">
+  <div class="in">
+    <div class="head"><h2>Tout ce qu'un commerce fait dans une journée</h2><p class="lead">Du premier client du matin à la clôture de caisse du soir, chaque opération laisse une trace claire et chiffrée au franc près.</p></div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<style>
+.gal{background:var(--soft)}
+.gal .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(15,40,80,.12);background:var(--card)}
+.cap{margin-top:16px;color:var(--mut);max-width:70ch}
+</style>
+<section class="band gal" id="apercu">
+  <div class="in">
+    <div class="top"><h2>Regardez de près</h2><div class="tabs" role="tablist" id="tabs"></div></div>
+    <div class="shot"><img id="shot" src="./vente.webp" width="1400" height="840" alt=""></div>
+    <p class="cap" id="cap"></p>
+    <p class="cap" style="font-size:13.5px">Captures prises avec une boutique d'exemple ; les noms et montants sont fictifs.</p>
+  </div>
+</section>
+
+<style>
+.who .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,56px);margin-top:40px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{padding:9px 15px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-weight:500;font-size:15px}
+.scale{display:grid;gap:14px;margin-top:18px}
+.scale div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.scale b{font:700 15px Sora,sans-serif;color:var(--or2);white-space:nowrap}
+.scale p{color:var(--mut);font-size:15.5px}
+</style>
+<section class="band who" id="pour-qui">
+  <div class="in">
+    <h2>Pensée pour les commerces d'ici, prête pour ailleurs</h2>
+    <p class="lead" style="margin-top:14px">Née en Guinée, au contact des boutiques et des grossistes, Gestion Commerce suit leurs habitudes : vente au comptant, à crédit ou avec acompte, prix détail et prix de gros, facture qui reprend le carnet papier.</p>
+    <div class="grid">
+      <div><h3>Les métiers</h3>
+        <div class="chips"><span>Alimentation générale</span><span>Grossistes et distributeurs</span><span>Quincailleries</span><span>Cosmétiques et habillement</span><span>Pièces détachées</span><span>Matériaux de construction</span><span>Électronique et téléphonie</span><span>Restaurants et maquis</span><span>PME de services</span></div>
+      </div>
+      <div><h3>Les échelles</h3>
+        <div class="scale">
+          <div><b>Une boutique</b><p>Un téléphone ou une tablette au comptoir suffit.</p></div>
+          <div><b>Un dépôt</b><p>Plusieurs comptes : gérant, comptable, vendeurs, magasinier, chacun avec ses droits.</p></div>
+          <div><b>Le pays</b><p>De Conakry à N'Zérékoré, de Boké à Kankan : rien à installer sur internet.</p></div>
+          <div><b>L'international</b><p>Afrique de l'Ouest, francophonie, pays anglophones et arabophones : langue et monnaie se règlent en deux clics.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{background:var(--deep);color:#fff}
+.sec .lead{color:#c9d8ec;margin-top:14px}
+.sec .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px;margin-top:44px}
+.sec h3{color:#fff;display:flex;gap:12px;align-items:center}
+.sec h3 i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--or);transform:rotate(45deg)}
+.sec p.d{color:#c9d8ec;margin-top:8px;font-size:15.5px}
+</style>
+<section class="band sec" id="securite">
+  <div class="in">
+    <h2>Vos chiffres restent à vous</h2>
+    <p class="lead">Les données sont sur votre appareil, pas sur nos serveurs. Ce qui sort de l'appareil est chiffré avec votre mot de passe.</p>
+    <div class="grid" id="secg"></div>
+  </div>
+</section>
+
+<style>
+.news .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,60px)}
+@media(min-width:960px){.news .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.upd{margin-top:22px;display:grid;gap:14px}
+.upd li{display:grid;grid-template-columns:30px 1fr;gap:12px;color:var(--mut)}
+.upd li b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--blue);font:700 14px Sora,sans-serif}
+:root[data-theme=dark] .upd li b{color:#7fb0f0}
+ol.upd{list-style:none;padding:0;margin-block:22px 0}
+.log{border-left:2px solid var(--line);padding-left:26px;display:grid;gap:30px}
+.rel{position:relative}
+.rel::before{content:"";position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.rel.now::before{border-color:var(--or);background:var(--or)}
+.rel .v{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.rel .v h3{font-size:22px}
+.rel .v span{color:var(--mut);font-size:14px}
+.rel .v em{font-style:normal;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--or);color:#1a0f00}
+.rel ul{margin:10px 0 0;padding-left:20px;color:var(--mut)}
+.rel li{margin-top:4px}
+</style>
+<section class="band news" id="nouveautes">
+  <div class="in grid">
+    <div>
+      <h2>Chaque amélioration arrive ici</h2>
+      <p class="lead" style="margin-top:14px">Quand une nouvelle version sort, elle est publiée sur cette page. Vous l'installez par-dessus l'ancienne : vos ventes, clients et réglages restent en place.</p>
+      <ol class="upd">
+        <li><b>1</b><span>Faites une sauvegarde : menu <strong>Sauvegardes</strong>, puis « Sauvegarde chiffrée ».</span></li>
+        <li><b>2</b><span>En fin de journée, fermez l'application.</span></li>
+        <li><b>3</b><span>Téléchargez la nouvelle version plus bas et lancez-la, sans rien désinstaller.</span></li>
+        <li><b>4</b><span>Rouvrez l'application : tout est là, avec les nouveautés.</span></li>
+      </ol>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<style>
+.dl{background:var(--blue);color:#fff}
+.dl .lead{color:#d6e4f7;margin-top:14px}
+.dl .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:40px}
+.pkg{background:#fff;color:#0f1b2d;border-radius:18px;padding:28px;display:grid;gap:14px;align-content:start}
+.pkg .k{display:flex;align-items:center;gap:14px}
+.pkg svg{width:40px;height:40px;flex:none}
+.pkg h3{font-size:22px}
+.pkg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}
+.pkg dt{color:#4a5a70}.pkg dd{margin:0;font-weight:500}
+.pkg .btn{justify-content:center}
+.pkg .note{font-size:14px;color:#4a5a70}
+</style>
+<section class="band dl" id="telecharger">
+  <div class="in">
+    <h2>Télécharger Gestion Commerce</h2>
+    <p class="lead">Choisissez votre appareil. La même version tourne sur les deux.</p>
+    <div class="grid">
+      <div class="pkg">
+        <div class="k"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="17" height="17" fill="#1d4f91"/><rect x="21" y="2" width="17" height="17" fill="#1d4f91"/><rect x="2" y="21" width="17" height="17" fill="#1d4f91"/><rect x="21" y="21" width="17" height="17" fill="#f28a1e"/></svg><h3>Ordinateur Windows</h3></div>
+        <dl><dt>Version</dt><dd id="w-ver">5.3.0</dd><dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd><dt>Taille</dt><dd>environ 116 Mo</dd></dl>
+        <a class="btn b1" id="w-btn" href="#telecharger">Télécharger pour Windows</a>
+        <p class="note">Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p>
+      </div>
+      <div class="pkg">
+        <div class="k"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="2" width="22" height="36" rx="5" fill="#1d4f91"/><rect x="12" y="7" width="16" height="24" rx="2" fill="#fff"/><circle cx="20" cy="34" r="1.8" fill="#f28a1e"/></svg><h3>Téléphone et tablette Android</h3></div>
+        <dl><dt>Version</dt><dd id="a-ver">5.3.0</dd><dt>Système</dt><dd>Android 7 ou plus récent</dd><dt>Internet</dt><dd>pas nécessaire pour vendre</dd></dl>
+        <a class="btn b1" id="a-btn" href="#telecharger">Télécharger pour Android</a>
+        <p class="note">Au premier lancement, autorisez l'installation depuis cette source quand le téléphone le demande.</p>
+      </div>
+    </div>
+    <p class="lead" id="dl-off" style="margin-top:22px;font-size:15px" hidden>Les fichiers d'installation seront mis en ligne ici très bientôt. En attendant, demandez-les sur WhatsApp au +224 612 72 73 10.</p>
+  </div>
+</section>
+
+<style>
+.ct{background:var(--soft)}
+.ct .in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media(min-width:900px){.ct .in{grid-template-columns:minmax(0,1fr) auto}}
+.ct .ways{display:flex;flex-wrap:wrap;gap:14px}
+.ct a.w{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.ct a.w:hover{border-color:var(--or)}
+.ct a.w svg{width:28px;height:28px;flex:none}
+.ct a.w small{display:block;color:var(--mut);font-size:14px}
+.ct a.w b{font:600 17px Inter,sans-serif;overflow-wrap:anywhere}
+</style>
+<section class="band ct" id="contact">
+  <div class="in">
+    <div><h2>Parlons de votre commerce</h2><p class="lead" style="margin-top:14px">Une question, une démonstration, une installation pour votre entreprise : écrivez-nous, nous répondons rapidement.</p></div>
+    <div class="ways">
+      <a class="w" href="https://wa.me/224612727310"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25d366"/><path d="M9.5 23l1-3.6A7.6 7.6 0 1116 23.6a7.7 7.7 0 01-3.2-.7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.3 12.3c.3-.6.6-.6.9-.6h.4c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.4.9 1.3 1.8 2.3 2.3l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.3.6-.1.7-.8 1.4-1.6 1.5-1.8.2-5.6-2.3-6.1-5.2-.1-.7.1-1.3.4-1.8z" fill="#fff"/></svg><span><small>WhatsApp</small><b>+224 612 72 73 10</b></span></a>
+      <a class="w" href="mailto:amadoutassiroud683@gmail.com"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d4f91"/><rect x="8" y="10" width="16" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8.5 11l7.5 6 7.5-6" fill="none" stroke="#fff" stroke-width="1.8"/></svg><span><small>E-mail</small><b>amadoutassiroud683@gmail.com</b></span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+#questions .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+@media(min-width:960px){#questions .grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+details{border-bottom:1px solid var(--line);padding-block:6px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 17px Sora,sans-serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px Inter,sans-serif;color:var(--or2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);padding-bottom:14px;max-width:68ch}
+</style>
+<section class="band" id="questions">
+  <div class="in grid">
+    <h2>Questions fréquentes</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#c9d8ec;padding-block:40px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer .brand{color:#fff;margin:0}
+footer nav{position:static;background:none;border:0;backdrop-filter:none}
+footer .fl{display:flex;flex-wrap:wrap;gap:18px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+</style>
+<footer class="band">
+  <div class="in">
+    <a class="brand" href="#haut"><img src="./logo.png" alt="">Gestion Commerce</a>
+    <div class="fl"><a href="#fonctions">Fonctions</a><a href="#securite">Sécurité</a><a href="#nouveautes">Nouveautés</a><a href="#telecharger">Télécharger</a><a href="#contact">Contact</a></div>
+    <p style="font-size:14px">© <span id="yr">2026</span> Gestion Commerce · Conçu en Guinée</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ====== À MODIFIER À CHAQUE NOUVELLE VERSION ====== */
+const SITE = {
+  version: '5.3.0',
+  windows: '',   // lien du fichier .exe (ex. GitHub Releases), vide = pas encore en ligne
+  android: ''    // lien du fichier .apk
+};
+const LOG = [
+  { v: '5.3', date: 'Décembre 2026', items: [
+    'Sauvegarde automatique dans votre propre compte : Google Drive, OneDrive ou iCloud, toujours chiffrée.',
+    'Sur téléphone : bouton « Envoyer ma sauvegarde » vers Drive ou Gmail, et sauvegarde Google chiffrée.',
+    'Rappel discret tant que la sauvegarde dans votre compte n’est pas activée.' ] },
+  { v: '5.2', date: 'Décembre 2026', items: [
+    'Application Android autonome : le téléphone ou la tablette suffit, sans ordinateur.',
+    'Bouton « Repartir de zéro » pour remettre une installation à neuf, avec archive avant effacement.',
+    'Rôles plus clairs : Administrateur, Comptable, Commercial, Magasinier.' ] },
+  { v: '5.1', date: 'Décembre 2026', items: [
+    'Installateur Windows en un clic et nouvelle icône.',
+    'Chaque entreprise met son propre logo sur ses factures, depuis « Ma société ».' ] }
+];
+/* ================================================== */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ic = {
+  vente: '<path d="M3 4h2l2.4 11h10.8L21 7H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+  fact: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+  stock: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  caisse: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  tiers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/>',
+  rap: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  envoi: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+  roles: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+  langue: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>'
+};
+const FEAT = [
+  ['vente', 'Vente rapide au comptoir', 'Recherche par nom ou code-barres, prix détail ou gros, paiement comptant, partiel, à crédit ou avec acompte. Ticket ou facture en un geste.'],
+  ['fact', 'Devis, bons de livraison, factures', 'Le devis devient bon de livraison puis facture sans ressaisie. La facture reprend la présentation de votre carnet, avec votre logo.'],
+  ['stock', 'Stock et inventaire', 'Chaque vente et chaque réception mettent le stock à jour. Alertes de rupture, inventaire guidé, valeur du stock en temps réel.'],
+  ['caisse', 'Caisse et clôture du soir', 'Entrées, sorties, avoirs et remboursements. La clôture compare ce que dit l’application à ce qu’il y a dans le tiroir.'],
+  ['tiers', 'Clients, fournisseurs, impayés', 'Qui vous doit de l’argent, combien et depuis quand. Relevé de compte à envoyer au client en PDF.'],
+  ['rap', 'Rapports de gestion', 'Chiffre d’affaires, marge, meilleures ventes, évolution sur 12 mois : de quoi décider sans calculatrice.'],
+  ['envoi', 'Envoi par WhatsApp et e-mail', 'La facture part en PDF vers le numéro ou l’adresse du client, ou s’exporte vers une autre application.'],
+  ['roles', 'Plusieurs utilisateurs, chacun ses droits', 'Le vendeur vend, le magasinier gère le stock, le comptable suit la caisse ; l’administrateur voit tout.'],
+  ['langue', 'Français, anglais, arabe', 'Chaque utilisateur choisit sa langue. L’arabe s’affiche de droite à gauche, comme il se doit.']
+];
+$('#feat').innerHTML = FEAT.map(([k, t, d]) => '<div><svg viewBox="0 0 24 24" aria-hidden="true">' + ic[k] + '</svg><h3>' + t + '</h3><p>' + d + '</p></div>').join('');
+
+const SHOTS = [
+  ['vente', 'Vente rapide', 'Le panier se remplit en tapant le nom de l’article ; le total, la remise et le mode de paiement sont à portée de main.'],
+  ['facture', 'Facture', 'Une facture validée est scellée : elle ne peut plus être modifiée en douce. Pour corriger, on fait un avoir, qui reste tracé.'],
+  ['factures', 'Liste des factures', 'Toutes les factures avec leur statut, ce qui est réglé et ce qui reste dû.'],
+  ['articles', 'Articles', 'Références, prix d’achat, prix de vente détail et gros, stock disponible et seuil d’alerte.'],
+  ['audit', 'Journal d’audit', 'Qui a fait quoi et quand, maillon par maillon. Une ligne effacée ou modifiée se voit tout de suite.'],
+  ['sauvegardes', 'Sauvegardes', 'Copie automatique chaque jour, sauvegarde chiffrée à la demande et copie dans votre propre compte.'],
+  ['arabe', 'En arabe', 'Toute l’interface passe de droite à gauche, chiffres et montants compris.'],
+  ['anglais', 'In English', 'The same application, the same data, for English-speaking staff and partners.']
+];
+const tabs = $('#tabs'), shot = $('#shot'), cap = $('#cap');
+tabs.innerHTML = SHOTS.map((s, i) => '<button role="tab" id="t-' + s[0] + '" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + s[1] + '</button>').join('');
+const show = (i) => {
+  const s = SHOTS[i]; shot.src = './' + s[0] + '.webp'; shot.alt = 'Capture d’écran : ' + s[1]; cap.textContent = s[2];
+  tabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+};
+tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+tabs.addEventListener('keydown', (e) => {
+  const cur = SHOTS.findIndex((s, j) => tabs.children[j].getAttribute('aria-selected') === 'true');
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (cur + (e.key === 'ArrowRight' ? 1 : SHOTS.length - 1)) % SHOTS.length; show(n); tabs.children[n].focus(); }
+});
+show(0);
+
+const SEC = [
+  ['Chiffrement AES-256', 'Les sauvegardes qui quittent l’appareil sont chiffrées avec votre mot de passe. Sans lui, elles sont illisibles, même pour Google, Microsoft ou Apple.'],
+  ['Factures scellées', 'Une facture validée reçoit une empreinte numérique. Toute retouche ultérieure est détectée.'],
+  ['Journal inviolable', 'Chaque action est enchaînée à la précédente. Personne ne peut effacer une vente sans laisser de trace.'],
+  ['Mots de passe protégés', 'Les mots de passe ne sont jamais enregistrés en clair, et les essais répétés sont freinés.'],
+  ['Calculs exacts', 'Les montants sont calculés au franc près, sans arrondis cachés, même sur des milliers de lignes.'],
+  ['Sauvegarde dans votre compte', 'Une copie chiffrée part dans votre Google Drive, OneDrive ou iCloud. Si l’ordinateur est perdu, vos données ne le sont pas.']
+];
+$('#secg').innerHTML = SEC.map(([t, d]) => '<div><h3><i></i>' + t + '</h3><p class="d">' + d + '</p></div>').join('');
+
+$('#log').innerHTML = LOG.map((r, i) => '<div class="rel' + (i ? '' : ' now') + '"><div class="v"><h3>Version ' + esc(r.v) + '</h3><span>' + esc(r.date) + '</span>' + (i ? '' : '<em>Actuelle</em>') + '</div><ul>' + r.items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>').join('');
+
+const FAQ = [
+  ['Faut-il internet pour l’utiliser ?', 'Non. Les ventes, factures, stock et caisse fonctionnent sans connexion. Internet sert seulement à envoyer une facture par WhatsApp ou e-mail, et à la copie dans votre compte en ligne.'],
+  ['Où sont mes données ?', 'Sur votre ordinateur ou votre téléphone, et dans votre propre compte si vous activez la sauvegarde en ligne, chiffrée. Elles ne passent pas par nos serveurs.'],
+  ['Une mise à jour efface-t-elle mes ventes ?', 'Non. La nouvelle version s’installe par-dessus l’ancienne et retrouve toutes vos données. Faites quand même une sauvegarde avant, par précaution.'],
+  ['Je change d’ordinateur, comment récupérer mes données ?', 'Installez l’application sur le nouvel ordinateur, ouvrez Sauvegardes, puis « Restaurer un fichier » et choisissez votre dernière sauvegarde. Votre mot de passe de sauvegarde vous sera demandé.'],
+  ['Puis-je l’utiliser hors de Guinée ?', 'Oui. Vous réglez la monnaie, la TVA et les mentions de vos factures dans « Ma société », et chaque utilisateur choisit sa langue.'],
+  ['Plusieurs personnes peuvent-elles travailler dessus ?', 'Oui. Le gérant crée un compte pour chaque employé avec un rôle : administrateur, comptable, commercial ou magasinier.'],
+  ['J’ai oublié mon mot de passe de sauvegarde.', 'Il ne peut pas être retrouvé : c’est ce qui protège vos données. Notez-le dans un endroit sûr dès que vous le créez.']
+];
+$('#faq').innerHTML = FAQ.map(([q, a]) => '<details><summary>' + q + '</summary><p>' + a + '</p></details>').join('');
+
+const link = (id, url) => { const b = $(id); if (url) { b.href = url; b.removeAttribute('aria-disabled'); } else { b.setAttribute('aria-disabled', 'true'); b.addEventListener('click', (e) => { e.preventDefault(); $('#dl-off').hidden = false; }); } };
+link('#w-btn', SITE.windows); link('#a-btn', SITE.android);
+if (!SITE.windows || !SITE.android) $('#dl-off').hidden = false;
+$('#w-ver').textContent = $('#a-ver').textContent = SITE.version;
+$('#hero-ver').textContent = 'Version ' + SITE.version.replace(/\.0$/, '') + ' · Windows 10 et 11 · Android 7 et plus';
+$('#yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
