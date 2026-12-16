@@ -301,7 +301,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 /* ====== À MODIFIER À CHAQUE NOUVELLE VERSION ====== */
 const SITE = {
   version: '5.3.0',
-  windows: '',   // lien du fichier .exe (ex. GitHub Releases), vide = pas encore en ligne
+  windows: 'https://github.com/Amadoutassirou612-ui/gestion-commerce/releases/download/v5.3.0/Installer-Gestion-Commerce-5.3.0.exe',
   android: ''    // lien du fichier .apk
 };
 const LOG = [
@@ -390,11 +390,22 @@ const FAQ = [
 ];
 $('#faq').innerHTML = FAQ.map(([q, a]) => '<details><summary>' + q + '</summary><p>' + a + '</p></details>').join('');
 
-const link = (id, url) => { const b = $(id); if (url) { b.href = url; b.removeAttribute('aria-disabled'); } else { b.setAttribute('aria-disabled', 'true'); b.addEventListener('click', (e) => { e.preventDefault(); $('#dl-off').hidden = false; }); } };
-link('#w-btn', SITE.windows); link('#a-btn', SITE.android);
-if (!SITE.windows || !SITE.android) $('#dl-off').hidden = false;
-$('#w-ver').textContent = $('#a-ver').textContent = SITE.version;
-$('#hero-ver').textContent = 'Version ' + SITE.version.replace(/\.0$/, '') + ' · Windows 10 et 11 · Android 7 et plus';
+const set = (id, url) => { const b = $(id); if (url) { b.href = url; b.removeAttribute('aria-disabled'); } else b.setAttribute('aria-disabled', 'true'); };
+['#w-btn', '#a-btn'].forEach((id) => $(id).addEventListener('click', (e) => { if ($(id).getAttribute('aria-disabled')) { e.preventDefault(); $('#dl-off').hidden = false; } }));
+const apply = (ver, win, apk) => {
+  set('#w-btn', win); set('#a-btn', apk);
+  $('#dl-off').hidden = !!(win && apk);
+  if (win && !apk) $('#dl-off').textContent = 'La version Android sera mise en ligne ici très bientôt. En attendant, demandez-la sur WhatsApp au +224 612 72 73 10.';
+  $('#w-ver').textContent = $('#a-ver').textContent = ver;
+  $('#hero-ver').textContent = 'Version ' + ver.replace(/\.0$/, '') + ' · Windows 10 et 11 · Android 7 et plus';
+};
+apply(SITE.version, SITE.windows, SITE.android);
+/* La dernière version publiée sur GitHub met les boutons à jour toute seule */
+fetch('https://api.github.com/repos/Amadoutassirou612-ui/gestion-commerce/releases/latest').then((r) => (r.ok ? r.json() : null)).then((j) => {
+  if (!j) return;
+  const a = j.assets || [], w = a.find((x) => /\.exe$/i.test(x.name)), d = a.find((x) => /\.apk$/i.test(x.name));
+  apply(String(j.tag_name || SITE.version).replace(/^v/i, ''), w ? w.browser_download_url : SITE.windows, d ? d.browser_download_url : SITE.android);
+}).catch(() => {});
 $('#yr').textContent = new Date().getFullYear();
 }
 </script>
