@@ -56,7 +56,7 @@ nav .btn{min-height:42px;padding:0 16px}
 </style>
 <nav aria-label="Navigation principale"><div class="in">
   <a class="brand" href="#haut"><img src="./logo.png" alt="">Gestion Commerce</a>
-  <div class="links"><a href="#fonctions">Fonctions</a><a href="#pour-qui">Pour qui</a><a href="#securite">Sécurité</a><a href="#nouveautes">Nouveautés</a><a href="#guide">Guide</a><a href="#questions">Questions</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#video">Vidéo</a><a href="#fonctions">Fonctions</a><a href="demo/">Démo</a><a href="#pour-qui">Pour qui</a><a href="#securite">Sécurité</a><a href="#nouveautes">Nouveautés</a><a href="#guide">Guide</a><a href="#questions">Questions</a><a href="#contact">Contact</a></div>
   <a class="btn b1" href="#telecharger">Télécharger</a>
 </div></nav>
 
@@ -80,7 +80,8 @@ nav .btn{min-height:42px;padding:0 16px}
     <div class="copy">
       <h1>Votre commerce, en ordre, partout où vous êtes.</h1>
       <p class="lead">Ventes, factures, stock et caisse dans une seule application, sur votre ordinateur et vos téléphones, qui travaillent ensemble. Elle marche sans internet, garde vos chiffres confidentiels et parle français, anglais et arabe.</p>
-      <div class="cta"><a class="btn b1" href="#telecharger">Télécharger gratuitement</a><a class="btn b2" href="#fonctions">Voir les fonctions</a></div>
+      <div class="cta"><a class="btn b1" href="#telecharger">Télécharger gratuitement</a><a class="btn b2" href="demo/">Essayer sans installer</a></div>
+      <p class="ver"><a href="#video">Voir la présentation en vidéo (1 min 20)</a></p>
       <p class="ver" id="hero-ver">Version 5.5 · Windows 10 et 11 · Android 7 et plus</p>
     </div>
     <div class="stage">
@@ -114,6 +115,26 @@ nav .btn{min-height:42px;padding:0 16px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat svg{stroke:#7fb0f0}}
 .feat p{color:var(--mut);margin-top:8px;font-size:15.5px}
 </style>
+<style>
+#video .in{display:grid;gap:clamp(22px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){#video .in{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:center}}
+#video video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#0c1626;box-shadow:0 24px 60px -24px rgba(15,29,69,.45)}
+#video .tx p{color:var(--mut);margin-top:14px}
+#video .tx .btn{margin-top:22px}
+</style>
+<section class="band" id="video">
+  <div class="in">
+    <div class="tx">
+      <h2>L’application en une minute</h2>
+      <p>Une vente, une facture, le stock, la caisse du soir et le partage entre l’ordinateur et les téléphones : le tour complet, en images.</p>
+      <a class="btn b2" href="demo/">L’essayer vous-même</a>
+    </div>
+    <video controls preload="none" playsinline poster="./video-poster.jpg" aria-label="Présentation vidéo de Gestion Commerce">
+      <source src="./presentation.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
 <section class="band" id="fonctions">
   <div class="in">
     <div class="head"><h2>Tout ce qu'un commerce fait dans une journée</h2><p class="lead">Du premier client du matin à la clôture de caisse du soir, chaque opération laisse une trace claire et chiffrée au franc près.</p></div>
@@ -461,5 +482,12 @@ fetch('https://api.github.com/repos/Amadoutassirou612-ui/gestion-commerce/releas
 $('#yr').textContent = new Date().getFullYear();
 }
 </script>
+<style>
+.wafab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 14px;border-radius:999px;background:#25d366;color:#06301a;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 10px 28px -8px rgba(0,0,0,.45)}
+.wafab:hover{background:#2be370}
+.wafab svg{width:30px;height:30px;flex:none}
+@media(max-width:600px){.wafab{padding:0;width:58px;justify-content:center}.wafab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+</style>
+<a class="wafab" href="https://wa.me/224612727310?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20Gestion%20Commerce." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 23l1-3.6A7.6 7.6 0 1116 23.6a7.7 7.7 0 01-3.2-.7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M13.2 12.6c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2.1.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.7c.2.1.4.3.3.6-.2 1.1-1.2 1.8-2.3 1.7-2.8-.4-5.4-2.9-5.9-5.6-.1-.6.1-1.2.4-1.6z" fill="#fff"/></svg><span>Écrivez-nous sur WhatsApp</span></a>
 </body>
 </html>
