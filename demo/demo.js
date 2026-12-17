@@ -54,15 +54,23 @@
     }
   }
 
-  var tries = 0, iv = setInterval(function () {
-    tries++;
-    var GC = window.GC;
-    if (GC && GC.db && GC.dom && !seeded) {
-      seeded = true;
-      if (!GC.db.users.length) { seed(); setTimeout(function () { location.reload(); }, 150); return; }
-    }
-    if (seeded) prefill();
-    if (tries > 600) clearInterval(iv);
-  }, 100);
+  /* Première visite : écran masqué, boutique d'exemple créée dès que l'application est chargée, puis rechargement
+     (le visiteur ne voit jamais l'écran « Créer un compte »). */
+  var fresh = false; try { fresh = !localStorage.getItem(KEY); } catch (e) { }
+  if (fresh) {
+    document.documentElement.style.visibility = 'hidden';
+    var w = 0, wait = setInterval(function () {
+      w++;
+      var GC = window.GC;
+      if (GC && GC.db && GC.dom && GC.db.users) {
+        clearInterval(wait);
+        if (!GC.db.users.length) { try { seed(); } catch (e) { } }
+        location.reload();
+      } else if (w > 100) { clearInterval(wait); document.documentElement.style.visibility = ''; }
+    }, 30);
+    return;
+  }
+  seeded = true;
+  var tries = 0, iv = setInterval(function () { tries++; prefill(); if (tries > 600) clearInterval(iv); }, 100);
   new MutationObserver(function () { if (seeded) prefill(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
