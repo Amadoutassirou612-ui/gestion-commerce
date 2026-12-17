@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: http://gestion-commerce.com/sitemap.xml
+Sitemap: https://gestion-commerce.com/sitemap.xml
