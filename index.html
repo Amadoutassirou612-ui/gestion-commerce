@@ -17,7 +17,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d4f91">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gestion Commerce","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11, Android 7+","softwareVersion":"5.5.0","inLanguage":["fr","en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"GNF"},"url":"https://gestion-commerce.com/","image":"https://gestion-commerce.com/partage.png","description":"Ventes, factures, stock et caisse pour les boutiques, grossistes et PME, sur PC et téléphone, même sans internet.","author":{"@type":"Organization","name":"Gestion Commerce","email":"amadoutassiroud683@gmail.com","telephone":"+224612727310","address":{"@type":"PostalAddress","addressCountry":"GN"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gestion Commerce","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11, Android 7+","softwareVersion":"5.5.1","inLanguage":["fr","en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"GNF"},"url":"https://gestion-commerce.com/","image":"https://gestion-commerce.com/partage.png","description":"Ventes, factures, stock et caisse pour les boutiques, grossistes et PME, sur PC et téléphone, même sans internet.","author":{"@type":"Organization","name":"Gestion Commerce","email":"amadoutassiroud683@gmail.com","telephone":"+224612727310","address":{"@type":"PostalAddress","addressCountry":"GN"}}}</script>
 <link rel="icon" href="./favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -265,13 +265,13 @@ ol.upd{list-style:none;padding:0;margin-block:22px 0}
     <div class="grid">
       <div class="pkg">
         <div class="k"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="17" height="17" fill="#1d4f91"/><rect x="21" y="2" width="17" height="17" fill="#1d4f91"/><rect x="2" y="21" width="17" height="17" fill="#1d4f91"/><rect x="21" y="21" width="17" height="17" fill="#f28a1e"/></svg><h3>Ordinateur Windows</h3></div>
-        <dl><dt>Version</dt><dd id="w-ver">5.5.0</dd><dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd><dt>Taille</dt><dd>environ 116 Mo</dd></dl>
+        <dl><dt>Version</dt><dd id="w-ver">5.5.1</dd><dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd><dt>Taille</dt><dd>environ 116 Mo</dd></dl>
         <a class="btn b1" id="w-btn" href="#telecharger">Télécharger pour Windows</a>
         <p class="note">Si Edge indique que le fichier est « rarement téléchargé », cliquez sur « … » puis « Conserver ». Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même ». C'est normal pour un logiciel récent.</p>
       </div>
       <div class="pkg">
         <div class="k"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="2" width="22" height="36" rx="5" fill="#1d4f91"/><rect x="12" y="7" width="16" height="24" rx="2" fill="#fff"/><circle cx="20" cy="34" r="1.8" fill="#f28a1e"/></svg><h3>Téléphone et tablette Android</h3></div>
-        <dl><dt>Version</dt><dd id="a-ver">5.5.0</dd><dt>Système</dt><dd>Android 7 ou plus récent</dd><dt>Internet</dt><dd>pas nécessaire pour vendre</dd></dl>
+        <dl><dt>Version</dt><dd id="a-ver">5.5.1</dd><dt>Système</dt><dd>Android 7 ou plus récent</dd><dt>Internet</dt><dd>pas nécessaire pour vendre</dd></dl>
         <a class="btn b1" id="a-btn" href="#telecharger">Télécharger pour Android</a>
         <p class="note">Au premier lancement, autorisez l'installation depuis cette source quand le téléphone le demande. Le téléphone peut travailler seul, ou se connecter au PC de la boutique pour partager les mêmes données.</p>
       </div>
@@ -343,11 +343,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 {
 /* ====== À MODIFIER À CHAQUE NOUVELLE VERSION ====== */
 const SITE = {
-  version: '5.5.0',
-  windows: 'https://github.com/Amadoutassirou612-ui/gestion-commerce/releases/download/v5.5.0/Installer-Gestion-Commerce-5.5.0.exe',
-  android: 'https://github.com/Amadoutassirou612-ui/gestion-commerce/releases/download/v5.5.0/Gestion-Commerce-Android.apk'
+  version: '5.5.1',
+  windows: 'https://github.com/Amadoutassirou612-ui/gestion-commerce/releases/download/v5.5.1/Installer-Gestion-Commerce-5.5.1.exe',
+  android: 'https://github.com/Amadoutassirou612-ui/gestion-commerce/releases/download/v5.5.1/Gestion-Commerce-Android.apk'
 };
 const LOG = [
+  { v: '5.5.1', date: 'Décembre 2026', items: [
+    'Partage avec les téléphones : Windows laisse passer les téléphones automatiquement, même sur un Wi-Fi « Public ».',
+    'La carte de partage affiche le nom du Wi-Fi : le téléphone doit être sur le même.',
+    'Connexion plus simple : les majuscules et espaces tapés par erreur dans l’identifiant sont ignorés.',
+    'Un œil pour afficher le mot de passe tapé.'
+  ] },
   { v: '5.5', date: 'Décembre 2026', items: [
     'Plusieurs boutiques : chaque boutique a son stock, sa caisse et sa clôture du soir.',
     'Chaque employé est rattaché à sa boutique et ne voit qu’elle.',
